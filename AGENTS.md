@@ -1,3 +1,12 @@
+# Inscrições do festival
+
+O prazo de [lib/deadline.ts](lib/deadline.ts) também é aplicado no servidor. Um formulário fechado pode ser o comportamento esperado. Para testar, cubra os dois lados do limite sem mudar a data do evento. A confirmação usa o código gerado na inscrição. Nomes repetidos no painel são um alerta, não uma chave para excluir inscrições.
+
+O proxy protege o painel. Preserve a verificação do cookie assinado também em [deleteRsvp](app/actions/rsvp.ts) e na [exportação CSV](app/api/csv/route.ts).
+
+- `pnpm lint` e `pnpm build`. Para mudanças no fluxo, confira inscrição e confirmação com dados fictícios, além da recusa de acesso sem sessão ao painel e ao CSV.
+- `pnpm db:push` altera o banco diretamente. Confira o destino antes de usá-lo em desenvolvimento. [drizzle.config.ts](drizzle.config.ts) dá prioridade a `.env.local` até sobre `DATABASE_URL` do shell.
+
 <!-- BEGIN:nextjs-agent-rules -->
 # This is NOT the Next.js you know
 
